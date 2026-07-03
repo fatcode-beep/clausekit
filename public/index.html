@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClauseKit — Legal pages for your website in 60 seconds</title>
+  <meta name="description" content="Generate a lawyer-grade Privacy Policy, Terms of Service, Cookie Policy and Refund Policy for your website. GDPR &amp; CCPA ready. Zero legal headaches." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="/">⚖️ ClauseKit</a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-ghost" href="#generator">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <span class="pill">✅ GDPR &amp; CCPA ready · used by 1,200+ sites</span>
+      <h1>Legal pages for your website in <span class="grad">60 seconds</span></h1>
+      <p class="lead">Privacy Policy, Terms of Service, Cookie Policy and a compliant cookie-consent banner — generated from a 30-second form. No lawyer. No $500 invoice.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary lg" href="#generator">Generate my pages →</a>
+        <span class="trust">Free to generate · No credit card</span>
+      </div>
+      <ul class="ticks">
+        <li>⚡ Generated instantly</li>
+        <li>🧩 Cookie banner you can paste in one line</li>
+        <li>🔄 Auto-updating (Pro)</li>
+      </ul>
+    </div>
+    <div class="hero-card">
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i></div>
+        <pre>Privacy Policy
+Terms of Service
+Cookie Policy
+Refund Policy
+
+✓ All set. Copy or download.</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOS / TRUST -->
+  <section class="logos wrap">
+    <span>Trusted by makers shipping on</span>
+    <div class="logo-row">Shopify · WooCommerce · Stripe · Webflow · Framer · WordPress</div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="wrap section">
+    <h2 class="center">How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Answer 6 questions</h3><p>Business name, website type, regions, cookies, payments. Takes under a minute.</p></div>
+      <div class="step"><div class="num">2</div><h3>We generate everything</h3><p>Four compliant documents tailored to your answers, with the right clauses on/off.</p></div>
+      <div class="step"><div class="num">3</div><h3>Copy, download or host</h3><p>Paste the HTML, grab the cookie banner snippet, or host a clean page on ClauseKit (Pro).</p></div>
+    </div>
+  </section>
+
+  <!-- GENERATOR -->
+  <section id="generator" class="wrap section">
+    <h2 class="center">Build your legal pages</h2>
+    <p class="center sub">Start free. Upgrade only if you want downloads, branding removal &amp; auto-updates.</p>
+
+    <div id="unlock-banner" class="unlock-banner" hidden>
+      🎉 <strong>Pro unlocked!</strong> Branding removed, downloads &amp; hosting enabled. <button id="unlock-close" class="link">dismiss</button>
+    </div>
+
+    <div class="builder">
+      <!-- FORM -->
+      <form id="gen-form" class="card form">
+        <label>Business / site name
+          <input name="businessName" placeholder="Acme Studio" required />
+        </label>
+        <label>Website URL
+          <input name="websiteUrl" placeholder="https://acme.com" required />
+        </label>
+        <div class="grid2">
+          <label>Website type
+            <select name="websiteType">
+              <option value="ecommerce">E-commerce store</option>
+              <option value="saas">SaaS / app</option>
+              <option value="blog">Blog / content</option>
+              <option value="other">Other / portfolio</option>
+            </select>
+          </label>
+          <label>Your region
+            <select name="region">
+              <option value="global">Global</option>
+              <option value="eu">EU (GDPR focus)</option>
+              <option value="us">USA (CCPA focus)</option>
+            </select>
+          </label>
+        </div>
+        <label>Contact email (for the policies)
+          <input name="contactEmail" type="email" placeholder="legal@acme.com" required />
+        </label>
+        <label>Your email (to unlock Pro &amp; save)
+          <input name="email" type="email" placeholder="you@acme.com" />
+        </label>
+
+        <fieldset class="checks">
+          <legend>What does your site do?</legend>
+          <label class="chk"><input type="checkbox" name="usesCookies" checked /> Uses cookies</label>
+          <label class="chk"><input type="checkbox" name="usesAnalytics" checked /> Uses analytics (e.g. Google Analytics)</label>
+          <label class="chk"><input type="checkbox" name="usesAds" /> Shows ads</label>
+          <label class="chk"><input type="checkbox" name="collectsChildren" /> Directed at children</label>
+        </fieldset>
+
+        <label>Payment processors <span class="muted">(comma separated)</span>
+          <input name="paymentProcessors" value="Stripe, PayPal" />
+        </label>
+        <label>Other third-party services
+          <input name="thirdPartyServices" value="Google Analytics, Mailchimp" />
+        </label>
+
+        <button class="btn btn-primary lg full" type="submit" id="gen-btn">⚡ Generate legal pages</button>
+        <p class="fineprint">Free gives you a full preview with a “Generated by ClauseKit” notice. Pro removes it and unlocks downloads + hosting.</p>
+      </form>
+
+      <!-- RESULTS -->
+      <div class="results">
+        <div id="loading" class="card center" hidden><div class="spinner"></div><p>Generating compliant documents…</p></div>
+
+        <div id="result" hidden>
+          <div class="tabs" id="tabs"></div>
+          <div class="doc-actions">
+            <button class="btn btn-ghost" id="copy-btn">📋 Copy HTML</button>
+            <button class="btn btn-ghost locked" id="download-html" disabled>⬇ Download HTML <span class="pro-tag">Pro</span></button>
+            <button class="btn btn-ghost locked" id="download-md" disabled>⬇ Download .md <span class="pro-tag">Pro</span></button>
+          </div>
+          <div id="doc-view" class="card doc-view"></div>
+
+          <div class="card embed">
+            <h3>🍪 Cookie-consent banner</h3>
+            <p class="muted">Paste this once before <code>&lt;/body&gt;</code> on your site:</p>
+            <pre id="embed-code"></pre>
+            <button class="btn btn-ghost" id="copy-embed">Copy snippet</button>
+            <button class="btn btn-ghost" id="preview-banner" style="margin-left:8px">👁 Preview banner</button>
+            <div id="ck-banner" class="ck-banner"></div>
+            <div id="hosted-line" class="hosted-line" hidden></div>
+          </div>
+
+          <div id="upsell" class="card upsell">
+            <div class="upsell-badge">PRO</div>
+            <h3>Unlock ClauseKit Pro</h3>
+            <div class="upsell-price"><span data-price>15 USDT</span> <span class="upsell-once">one-time</span></div>
+            <p class="upsell-feat">✓ Remove the “Generated by ClauseKit” watermark<br>✓ Download HTML / Markdown<br>✓ Hosted legal page on ClauseKit<br>✓ Auto-updates when laws change<br>✓ Cookie banner pre-configured</p>
+            <button class="btn btn-primary lg full" id="unlock-btn">⚡ Get Pro — pay with USDT</button>
+            <p class="muted small">One-time payment · lifetime access · no subscription</p>
+          </div>
+        </div>
+
+        <div id="empty" class="card center muted">Your generated documents will appear here.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="wrap section">
+    <h2 class="center">Simple, honest pricing</h2>
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li>✓ Full document preview</li>
+          <li>✓ Copy as HTML</li>
+          <li>✗ “Generated by ClauseKit” notice</li>
+          <li>✗ Downloads &amp; hosting</li>
+        </ul>
+        <a class="btn btn-ghost full" href="#generator">Start free</a>
+      </div>
+      <div class="price-card featured">
+        <span class="badge">Most popular</span>
+        <h3>Pro</h3>
+        <div class="price">15<span> USDT</span></div>
+        <ul>
+          <li>✓ Remove branding</li>
+          <li>✓ Download HTML / Markdown</li>
+          <li>✓ Hosted page on ClauseKit</li>
+          <li>✓ Auto-updates when laws change</li>
+          <li>✓ Cookie banner with your config</li>
+        </ul>
+        <a class="btn btn-primary full" href="#generator">Get Pro</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap section">
+    <h2 class="center">FAQ</h2>
+    <div class="faq">
+      <details><summary>Is this a replacement for a lawyer?</summary><p>No. ClauseKit produces strong, customisable starting-point documents. For high-risk businesses we recommend a legal review — but for 95% of websites these are exactly what you need.</p></details>
+      <details><summary>Do I need to install anything?</summary><p>No. Generate in your browser, copy the HTML, and paste it into your site. The cookie banner is one snippet.</p></details>
+      <details><summary>How does the cookie banner work?</summary><p>It stores the visitor's choice in their browser, blocks non-essential categories until consent, and integrates with Google Consent Mode if present.</p></details>
+      <details><summary>Is there a subscription?</summary><p>No. Pro is a one-time payment in USDT (TRC20) for lifetime access — nothing to cancel, ever.</p></details>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">© <span id="year"></span> ClauseKit · Built for makers who'd rather ship than read legalese.</div>
+  </footer>
+
+  <!-- crypto checkout modal (USDT / TRC20) -->
+  <div class="modal-back" id="pay-back">
+    <div id="pay-modal">
+      <button class="pay-x" id="pay-x" aria-label="Close">✕</button>
+      <h3>Unlock ClauseKit Pro</h3>
+      <p class="muted small" id="pay-sub">Pay once with USDT (TRC20) — lifetime access.</p>
+      <div class="pay-qr" id="pay-qr" role="button" tabindex="0" title="Click to copy the wallet address"></div>
+      <p class="pay-qr-cap muted small">📱 Scan with TronLink / Trust Wallet — or click the QR to copy the address</p>
+      <div class="pay-field">
+        <label>Send exactly</label>
+        <div class="pay-amount" id="pay-amount">—</div>
+      </div>
+      <div class="pay-field">
+        <label>Network</label>
+        <div class="pay-network" id="pay-network">TRC20 (Tron)</div>
+      </div>
+      <div class="pay-field">
+        <label>To wallet (USDT / TRC20)</label>
+        <div class="pay-wallet" id="pay-wallet">—</div>
+        <button class="btn btn-ghost full" id="copy-wallet" style="margin-top:8px">📋 Copy wallet address</button>
+      </div>
+      <div class="pay-status" id="pay-status">Creating invoice…</div>
+      <button class="btn btn-primary lg full" id="pay-check">✅ I've sent USDT — verify my payment</button>
+      <p class="muted small" id="pay-check-note">After you send, we automatically check the TRON blockchain for your transfer. You can also tap the button above to check instantly.</p>
+      <p class="muted small">Price <strong id="pay-price">15 USDT</strong> · invoice expires in <span id="pay-expire">30</span> min</p>
+    </div>
+  </div>
+
+  <!-- prominent floating upgrade bar -->
+  <div id="pro-cta">
+    <div class="cta-text"><strong>🔓 Go Pro</strong> — lifetime access for <strong data-price>15 USDT</strong>
+      <div class="muted small" id="cta-sub">One-time payment · no subscription</div>
+    </div>
+    <button class="btn btn-primary lg" id="cta-btn">⚡ Get Pro — USDT</button>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
